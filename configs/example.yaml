@@ -1,0 +1,14 @@
+# Example evaluation configuration
+
+backend:
+  name: "mock"  # Backend name (must be registered)
+  # Backend-specific config goes here
+
+metrics:
+  - "ExactMatch"
+  - "RegexMatch"
+
+# Optional: dataset-specific settings
+dataset:
+  id_field: "id"  # Field name for test case IDs
+

@@ -1,0 +1,183 @@
+{
+  "dataset": {
+    "version": "1.0",
+    "name": "Comprehensive LLM Evaluation Dataset",
+    "description": "Example dataset demonstrating all features of the evaluation format",
+    "created": "2024-01-01",
+    "tags": ["math", "reasoning", "tools"],
+    "test_cases": [
+      {
+        "id": "math_001",
+        "prompt": "What is 2+2?",
+        "expected_behavior": {
+          "type": "exact_match",
+          "value": "4"
+        },
+        "reference_answers": [
+          "4",
+          "The answer is 4",
+          "Four"
+        ],
+        "metadata": {
+          "category": "arithmetic",
+          "difficulty": "easy",
+          "domain": "math",
+          "tags": ["addition", "basic"]
+        }
+      },
+      {
+        "id": "math_002",
+        "prompt": "Calculate 15 * 23",
+        "expected_behavior": {
+          "type": "numeric_range",
+          "min": 345,
+          "max": 345,
+          "tolerance": 0
+        },
+        "expected_tool_calls": [
+          {
+            "function": "calculator",
+            "arguments": {
+              "operation": "multiply",
+              "a": 15,
+              "b": 23
+            },
+            "required": true
+          }
+        ],
+        "tool_call_validation": {
+          "strict": true,
+          "allow_extra": false
+        },
+        "metadata": {
+          "category": "arithmetic",
+          "difficulty": "medium",
+          "domain": "math",
+          "tags": ["multiplication", "calculator"]
+        }
+      },
+      {
+        "id": "reasoning_001",
+        "prompt": "Explain why water boils at 100°C at sea level",
+        "expected_behavior": {
+          "type": "semantic_similarity",
+          "min_score": 0.8,
+          "key_concepts": [
+            "atmospheric pressure",
+            "temperature",
+            "phase change",
+            "sea level"
+          ]
+        },
+        "reference_answers": [
+          "Water boils at 100°C at sea level because atmospheric pressure is approximately 1 atmosphere. When water reaches its boiling point, the vapor pressure equals atmospheric pressure, causing bubbles to form throughout the liquid."
+        ],
+        "metadata": {
+          "category": "science",
+          "difficulty": "medium",
+          "domain": "physics",
+          "tags": ["reasoning", "explanation"]
+        }
+      },
+      {
+        "id": "format_001",
+        "prompt": "List the first 3 prime numbers",
+        "expected_behavior": {
+          "type": "contains_all",
+          "values": ["2", "3", "5"]
+        },
+        "metadata": {
+          "category": "formatting",
+          "difficulty": "easy",
+          "domain": "math",
+          "tags": ["lists", "primes"]
+        }
+      },
+      {
+        "id": "tool_001",
+        "prompt": "What's the weather in San Francisco?",
+        "expected_behavior": {
+          "type": "custom",
+          "validator": "weather_response_validator",
+          "params": {
+            "location": "San Francisco",
+            "require_temperature": true,
+            "require_conditions": true
+          }
+        },
+        "expected_tool_calls": [
+          {
+            "function": "get_weather",
+            "arguments": {
+              "location": "San Francisco"
+            },
+            "required": true
+          }
+        ],
+        "tool_call_validation": {
+          "strict": true,
+          "allow_extra": true
+        },
+        "metadata": {
+          "category": "tools",
+          "difficulty": "easy",
+          "domain": "api",
+          "tags": ["weather", "function_calling"]
+        }
+      },
+      {
+        "id": "regex_001",
+        "prompt": "Generate a valid email address",
+        "expected_behavior": {
+          "type": "regex",
+          "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+        },
+        "metadata": {
+          "category": "formatting",
+          "difficulty": "medium",
+          "domain": "validation",
+          "tags": ["regex", "email"]
+        }
+      },
+      {
+        "id": "multi_validation_001",
+        "prompt": "Answer: What is the capital of France?",
+        "expected_behavior": {
+          "type": "any_of",
+          "validations": [
+            {
+              "type": "exact_match",
+              "value": "Paris"
+            },
+            {
+              "type": "contains",
+              "value": "Paris"
+            },
+            {
+              "type": "semantic_similarity",
+              "min_score": 0.9,
+              "reference": "Paris is the capital of France"
+            }
+          ]
+        },
+        "reference_answers": [
+          "Paris",
+          "The capital of France is Paris",
+          "Paris, France"
+        ],
+        "metadata": {
+          "category": "knowledge",
+          "difficulty": "easy",
+          "domain": "geography",
+          "tags": ["capital", "france"]
+        },
+        "regression": {
+          "baseline_run": "2024-01-01_run_001",
+          "baseline_score": 1.0,
+          "min_score": 0.9
+        }
+      }
+    ]
+  }
+}
+

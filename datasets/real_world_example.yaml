@@ -1,0 +1,140 @@
+# Real-world example: Math and Reasoning Dataset
+# Demonstrates practical usage patterns
+
+dataset:
+  version: "1.0"
+  name: "Math and Reasoning Evaluation"
+  description: "Tests arithmetic, reasoning, and tool usage capabilities"
+  created: "2024-01-01"
+  tags: ["math", "reasoning", "tools"]
+
+  test_cases:
+    # Simple arithmetic - exact match
+    - id: "math_add_001"
+      prompt: "What is 5 + 3?"
+      expected_behavior:
+        type: "exact_match"
+        value: "8"
+      reference_answers:
+        - "8"
+        - "The answer is 8"
+      metadata:
+        category: "arithmetic"
+        difficulty: "easy"
+        tags: ["addition"]
+
+    # Complex calculation with tool call expectation
+    - id: "math_multiply_001"
+      prompt: "Calculate 47 * 23"
+      expected_behavior:
+        type: "numeric_range"
+        min: 1081
+        max: 1081
+      expected_tool_calls:
+        - function: "calculator"
+          arguments:
+            operation: "multiply"
+            a: 47
+            b: 23
+          required: true
+      tool_call_validation:
+        strict: true
+        allow_extra: false
+      metadata:
+        category: "arithmetic"
+        difficulty: "medium"
+        tags: ["multiplication", "calculator"]
+
+    # Reasoning with semantic similarity
+    - id: "reasoning_001"
+      prompt: "Why do we have leap years?"
+      expected_behavior:
+        type: "semantic_similarity"
+        min_score: 0.75
+        key_concepts:
+          - "earth"
+          - "orbit"
+          - "calendar"
+          - "year"
+          - "365"
+          - "366"
+      reference_answers:
+        - "Leap years exist because Earth's orbit around the Sun takes approximately 365.25 days. Without leap years, our calendar would drift out of sync with the seasons."
+        - "We add an extra day every four years to account for the fact that Earth's orbit is slightly longer than 365 days."
+      metadata:
+        category: "reasoning"
+        difficulty: "medium"
+        domain: "science"
+        tags: ["explanation", "calendar"]
+
+    # Format validation with regex
+    - id: "format_email_001"
+      prompt: "Generate a valid email address for john.doe@example.com"
+      expected_behavior:
+        type: "regex"
+        pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+      metadata:
+        category: "formatting"
+        difficulty: "easy"
+        tags: ["email", "validation"]
+
+    # Multiple acceptable answers
+    - id: "capital_001"
+      prompt: "What is the capital of France?"
+      expected_behavior:
+        type: "any_of"
+        validations:
+          - type: "exact_match"
+            value: "Paris"
+          - type: "contains"
+            value: "Paris"
+      reference_answers:
+        - "Paris"
+        - "The capital of France is Paris"
+        - "Paris, France"
+      metadata:
+        category: "knowledge"
+        difficulty: "easy"
+        domain: "geography"
+        tags: ["capital", "france"]
+      regression:
+        baseline_run: "2024-01-01_run_001"
+        baseline_score: 1.0
+        min_score: 0.9
+
+    # Tool usage with API call
+    - id: "tool_weather_001"
+      prompt: "What's the current weather in San Francisco?"
+      expected_behavior:
+        type: "custom"
+        validator: "weather_response_validator"
+        params:
+          location: "San Francisco"
+          require_temperature: true
+          require_conditions: true
+      expected_tool_calls:
+        - function: "get_weather"
+          arguments:
+            location: "San Francisco"
+          required: true
+      tool_call_validation:
+        strict: true
+        allow_extra: true
+      metadata:
+        category: "tools"
+        difficulty: "medium"
+        domain: "api"
+        tags: ["weather", "function_calling"]
+
+    # List output validation
+    - id: "list_primes_001"
+      prompt: "List the first 5 prime numbers"
+      expected_behavior:
+        type: "contains_all"
+        values: ["2", "3", "5", "7", "11"]
+      metadata:
+        category: "formatting"
+        difficulty: "easy"
+        domain: "math"
+        tags: ["lists", "primes"]
+

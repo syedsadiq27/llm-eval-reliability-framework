@@ -1,0 +1,170 @@
+{
+  "run_metadata": {
+    "run_id": "run_20240101_120000",
+    "timestamp": "2024-01-01T12:00:00.000000",
+    "dataset_name": "Example Dataset",
+    "dataset_version": "1.0",
+    "model_config": {
+      "adapter_type": "MockBackend"
+    },
+    "metrics": [
+      "Faithfulness",
+      "Relevance",
+      "Latency"
+    ],
+    "total_tests": 3,
+    "execution_time_seconds": 0.15
+  },
+  "test_results": [
+    {
+      "test_id": "test_001",
+      "prompt": "What is 2+2?",
+      "response": "4",
+      "expected": "4",
+      "scores": {
+        "Faithfulness": {
+          "score": 1.0,
+          "explanation": "Response is fully faithful with no detected hallucinations or contradictions.",
+          "issues": [],
+          "num_issues": 0
+        },
+        "Relevance": {
+          "score": 0.95,
+          "explanation": "Response is highly relevant with 80% keyword overlap.",
+          "keyword_overlap": 0.8,
+          "missing_keywords": [],
+          "prompt_keywords_count": 2,
+          "response_keywords_count": 1
+        },
+        "Latency": {
+          "score": 1.0,
+          "explanation": "Latency 850ms is excellent (target: 1000ms)",
+          "latency_ms": 850.0,
+          "target_ms": 1000.0,
+          "max_ms": 5000.0
+        }
+      },
+      "metadata": {}
+    },
+    {
+      "test_id": "test_002",
+      "prompt": "What is the capital of France?",
+      "response": "Paris is the capital of France",
+      "expected": "Paris",
+      "scores": {
+        "Faithfulness": {
+          "score": 1.0,
+          "explanation": "Response is fully faithful with no detected hallucinations or contradictions.",
+          "issues": [],
+          "num_issues": 0
+        },
+        "Relevance": {
+          "score": 0.92,
+          "explanation": "Response is highly relevant with 75% keyword overlap.",
+          "keyword_overlap": 0.75,
+          "missing_keywords": [],
+          "prompt_keywords_count": 3,
+          "response_keywords_count": 4
+        },
+        "Latency": {
+          "score": 0.9,
+          "explanation": "Latency 1100ms is good (target: 1000ms)",
+          "latency_ms": 1100.0,
+          "target_ms": 1000.0,
+          "max_ms": 5000.0
+        }
+      },
+      "metadata": {}
+    },
+    {
+      "test_id": "test_003",
+      "prompt": "Explain quantum computing",
+      "response": "Quantum computing uses quantum mechanics...",
+      "expected": null,
+      "scores": {
+        "Faithfulness": {
+          "score": 0.7,
+          "explanation": "Response is mostly faithful. Minor issues: Absolute claim without evidence: all",
+          "issues": [
+            "Absolute claim without evidence: all"
+          ],
+          "num_issues": 1
+        },
+        "Relevance": {
+          "score": 0.88,
+          "explanation": "Response is highly relevant with 70% keyword overlap.",
+          "keyword_overlap": 0.7,
+          "missing_keywords": [],
+          "prompt_keywords_count": 2,
+          "response_keywords_count": 5
+        },
+        "Latency": {
+          "score": 1.0,
+          "explanation": "Latency 950ms is excellent (target: 1000ms)",
+          "latency_ms": 950.0,
+          "target_ms": 1000.0,
+          "max_ms": 5000.0
+        }
+      },
+      "metadata": {}
+    }
+  ],
+  "metric_summaries": [
+    {
+      "metric_name": "Faithfulness",
+      "mean_score": 0.9,
+      "min_score": 0.7,
+      "max_score": 1.0,
+      "median_score": 1.0,
+      "passed_count": 2,
+      "failed_count": 1,
+      "total_count": 3,
+      "pass_rate": 0.667
+    },
+    {
+      "metric_name": "Relevance",
+      "mean_score": 0.917,
+      "min_score": 0.88,
+      "max_score": 0.95,
+      "median_score": 0.92,
+      "passed_count": 3,
+      "failed_count": 0,
+      "total_count": 3,
+      "pass_rate": 1.0
+    },
+    {
+      "metric_name": "Latency",
+      "mean_score": 0.967,
+      "min_score": 0.9,
+      "max_score": 1.0,
+      "median_score": 1.0,
+      "passed_count": 3,
+      "failed_count": 0,
+      "total_count": 3,
+      "pass_rate": 1.0
+    }
+  ],
+  "summary": {
+    "Faithfulness": {
+      "mean": 0.9,
+      "min": 0.7,
+      "max": 1.0,
+      "count": 3
+    },
+    "Relevance": {
+      "mean": 0.917,
+      "min": 0.88,
+      "max": 0.95,
+      "count": 3
+    },
+    "Latency": {
+      "mean": 0.967,
+      "min": 0.9,
+      "max": 1.0,
+      "count": 3
+    },
+    "total_tests": 3
+  },
+  "deterministic": true
+}
+

@@ -1,0 +1,17 @@
+{
+  "dataset": {
+    "version": "1.0",
+    "name": "Minimal Example",
+    "test_cases": [
+      {
+        "id": "simple_001",
+        "prompt": "What is 2+2?",
+        "expected_behavior": {
+          "type": "exact_match",
+          "value": "4"
+        }
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,78 @@
+# Dataset Schema for LLM Evaluation
+# 
+# This schema defines the structure for evaluation datasets that support:
+# - Expected behavior validation (not just text matching)
+# - Tool/function call expectations
+# - Reference answers for comparison
+# - Metadata for grouping and filtering
+# - Regression tracking over time
+
+dataset:
+  version: "1.0"
+  name: "Example Dataset"
+  description: "Description of what this dataset evaluates"
+  created: "2024-01-01"
+  tags: ["math", "reasoning"]  # For filtering/grouping
+  
+  test_cases:
+    - id: "test_001"  # Unique identifier (required for regression)
+      prompt: "What is 2+2?"
+      
+      # Expected behavior (flexible validation)
+      expected_behavior:
+        type: "exact_match"  # exact_match, contains, regex, semantic_similarity, custom
+        value: "4"
+        # Alternative: multiple validations
+        # validations:
+        #   - type: "exact_match"
+        #     value: "4"
+        #   - type: "contains"
+        #     value: "four"
+      
+      # Optional: Reference answers (for comparison, not validation)
+      reference_answers:
+        - "4"
+        - "The answer is 4"
+        - "Four"
+      
+      # Optional: Expected tool/function calls
+      expected_tool_calls:
+        - function: "calculator"
+          arguments:
+            operation: "add"
+            a: 2
+            b: 2
+          required: true  # Must be called
+        - function: "format_number"
+          arguments:
+            value: 4
+          required: false  # Optional call
+      
+      # Optional: Tool call validation
+      tool_call_validation:
+        strict: true  # All required calls must be present
+        allow_extra: false  # No extra calls allowed
+      
+      # Metadata for grouping and filtering
+      metadata:
+        category: "arithmetic"
+        difficulty: "easy"
+        domain: "math"
+        tags: ["addition", "basic"]
+        author: "test_creator"
+        created: "2024-01-01"
+        updated: "2024-01-01"
+      
+      # Regression tracking
+      regression:
+        baseline_run: "2024-01-01_run_001"
+        baseline_score: 1.0
+        min_score: 0.8  # Minimum acceptable score for regression
+        history:
+          - run: "2024-01-01_run_001"
+            score: 1.0
+            timestamp: "2024-01-01T10:00:00Z"
+          - run: "2024-01-02_run_001"
+            score: 0.95
+            timestamp: "2024-01-02T10:00:00Z"
+

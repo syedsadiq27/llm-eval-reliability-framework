@@ -1,0 +1,14 @@
+[
+  {
+    "id": "test_001",
+    "prompt": "What is 2+2?",
+    "expected": "4"
+  },
+  {
+    "id": "test_002",
+    "prompt": "Say hello",
+    "expected": "hello",
+    "pattern": "^[Hh]ello"
+  }
+]
+
